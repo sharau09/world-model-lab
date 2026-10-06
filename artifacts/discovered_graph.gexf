@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-10-06">
+    <creator>NetworkX 3.7</creator>
+  </meta>
+  <graph defaultedgetype="directed" mode="static" name="">
+    <attributes mode="static" class="edge">
+      <attribute id="0" title="lag" type="long" />
+    </attributes>
+    <nodes>
+      <node id="machine_health" label="machine_health" />
+      <node id="temperature" label="temperature" />
+      <node id="pressure" label="pressure" />
+      <node id="vibration" label="vibration" />
+    </nodes>
+    <edges>
+      <edge source="machine_health" target="temperature" id="0" weight="-0.9134790002253135">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="machine_health" target="pressure" id="1" weight="-0.8184494398479893">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="machine_health" target="vibration" id="2" weight="-0.4633460535587902">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="temperature" target="machine_health" id="3" weight="-0.9057857065855717">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="temperature" target="pressure" id="4" weight="0.7109874430765396">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="temperature" target="vibration" id="5" weight="0.6059838277595799">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="pressure" target="machine_health" id="6" weight="-0.8393404661882345">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="pressure" target="temperature" id="7" weight="0.7238868621080841">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="pressure" target="vibration" id="8" weight="0.3291758513568634">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="vibration" target="temperature" id="9" weight="0.6023873950529406">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="vibration" target="machine_health" id="10" weight="-0.4576666564833534">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+      <edge source="vibration" target="pressure" id="11" weight="0.3229564520397147">
+        <attvalues>
+          <attvalue for="0" value="1" />
+        </attvalues>
+      </edge>
+    </edges>
+  </graph>
+</gexf>

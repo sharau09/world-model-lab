@@ -1,0 +1,14 @@
+{
+  "features": [
+    "temperature",
+    "pressure",
+    "machine_load",
+    "vibration",
+    "cooling",
+    "lubrication",
+    "humidity",
+    "machine_health"
+  ],
+  "sequence_length": 20,
+  "test_mse_scaled": 0.00010676892998162657
+}
