@@ -1,69 +1,29 @@
-# 🧬 WORLD-MODEL LAB
+# World Model Lab — Synthetic Factory Dynamics
 
-### Autonomous World Intelligence & Counterfactual Simulation Platform
+An experimental sequence-modeling project built around a custom synthetic factory simulator. It generates episodes of machine-like sensor states, trains a recurrent next-state predictor, explores variable relationships, and demonstrates counterfactual-style interventions inside the same simulator.
 
-> **An AI research platform that learns hidden temporal dynamics from a simulated physical world, predicts future states, discovers relationships between variables, and explores "what-if" interventions.**
+## Current implementation
+- Synthetic factory environment with temperature, pressure, load, vibration, cooling, lubrication, humidity and machine-health variables.
+- Reproducible multi-episode dataset generator.
+- Sequence-to-next-state neural model implemented in PyTorch.
+- Episode-disjoint train/test split and training-only scaler fitting in the training script.
+- Evaluation metrics and dashboard/API modules for exploring generated trajectories and experiments.
 
----
+## Generate data and train
+Run from the repository root:
+```bash
+pip install -r requirements.txt
+python -m data.generate_dataset
+python -m models.train
+```
 
-<p align="center">
+The model and scaler are written to `artifacts/`. The training script requires at least two distinct episodes and holds out complete episodes for evaluation.
 
-**🌎 Observe → 🧠 Learn → 🔮 Predict → 🧬 Discover → ⚡ Intervene**
+## Important research limitations
+The environment is a hand-authored synthetic simulator. The model learns to predict its generated dynamics; it has not been validated against real industrial telemetry or a physical process. The causal discovery and counterfactual modules are exploratory analyses, not proof of causal relationships. Test error on simulator episodes is not evidence of real-world predictive performance. Describe this as a synthetic world-modeling experiment rather than a deployed autonomous world-intelligence system.
 
-</p>
+## Stack
+Python · PyTorch · Pandas · NumPy · scikit-learn · FastAPI · Streamlit
 
----
-
-## 🚀 What is WORLD-MODEL LAB?
-
-Most AI systems are designed to answer questions.
-
-**WORLD-MODEL LAB is designed to understand environments.**
-
-Instead of explicitly giving the AI the rules of a simulated physical world, the system observes sequences of environmental and machine states and attempts to learn how the world evolves over time.
-
-The platform studies variables such as:
-
-- 🌡 Temperature
-- 💨 Pressure
-- 〽 Vibration
-- ⚙️ Machine Health
-- 🔋 Machine Load
-- 💧 Cooling
-- 🛠 Lubrication
-
-The learned dynamics can then be used to ask:
-
-> **"What will happen if the machine load increases by 30% while cooling decreases by 20%?"**
-
-The system simulates a possible future state and compares it with the baseline world.
-
----
-
-# 🧠 Core Idea
-
-```text
-                 SIMULATED PHYSICAL WORLD
-                           │
-                           ▼
-                  SENSOR OBSERVATIONS
-                           │
-                           ▼
-                    TEMPORAL DATA
-                           │
-                           ▼
-                  ┌─────────────────┐
-                  │   WORLD MODEL   │
-                  │                 │
-                  │ Learn Dynamics  │
-                  │ Predict Future  │
-                  │ Discover Rules  │
-                  └────────┬────────┘
-                           │
-             ┌─────────────┼─────────────┐
-             ▼             ▼             ▼
-        🔮 Prediction   🧬 Discovery   ⚡ Intervention
-             │             │             │
-             └─────────────┼─────────────┘
-                           ▼
-                 FUTURE WORLD STATES
+## Author
+**Sharau Jagtap** · [GitHub](https://github.com/sharau09)
