@@ -1,29 +1,44 @@
-# World Model Lab — Synthetic Factory Dynamics
+# World Model Lab — Learning Synthetic Factory Dynamics
 
-An experimental sequence-modeling project built around a custom synthetic factory simulator. It generates episodes of machine-like sensor states, trains a recurrent next-state predictor, explores variable relationships, and demonstrates counterfactual-style interventions inside the same simulator.
+An experimental world-modeling project that generates simulated industrial sensor trajectories and trains a sequence model to predict future states. It provides a controlled sandbox for exploring temporal prediction, interventions and evaluation in a synthetic environment.
+
+## Research questions
+- Can a sequence model learn next-step dynamics from simulated machine states?
+- How does prediction error change across held-out simulation episodes?
+- How do selected interventions change trajectories inside the simulator?
+- Which sensor variables move together under the simulator's rules?
 
 ## Current implementation
-- Synthetic factory environment with temperature, pressure, load, vibration, cooling, lubrication, humidity and machine-health variables.
-- Reproducible multi-episode dataset generator.
-- Sequence-to-next-state neural model implemented in PyTorch.
-- Episode-disjoint train/test split and training-only scaler fitting in the training script.
-- Evaluation metrics and dashboard/API modules for exploring generated trajectories and experiments.
+- Hand-authored synthetic factory environment.
+- Multi-episode sensor-data generation.
+- PyTorch sequence-to-next-state model.
+- Episode-disjoint train/test evaluation and training-only scaler fitting.
+- Evaluation, experiment, API and dashboard modules.
+- Exploratory causal and counterfactual analyses within the simulated system.
 
 ## Generate data and train
-Run from the repository root:
+From the repository root:
+```bash
+git clone https://github.com/sharau09/world-model-lab.git
+cd world-model-lab
+python -m venv .venv
+```
+Activate the environment and install dependencies:
 ```bash
 pip install -r requirements.txt
 python -m data.generate_dataset
 python -m models.train
 ```
+Model and scaler artifacts are written under `artifacts/`. The training pipeline requires multiple distinct episodes so that complete episodes can be held out.
 
-The model and scaler are written to `artifacts/`. The training script requires at least two distinct episodes and holds out complete episodes for evaluation.
-
-## Important research limitations
-The environment is a hand-authored synthetic simulator. The model learns to predict its generated dynamics; it has not been validated against real industrial telemetry or a physical process. The causal discovery and counterfactual modules are exploratory analyses, not proof of causal relationships. Test error on simulator episodes is not evidence of real-world predictive performance. Describe this as a synthetic world-modeling experiment rather than a deployed autonomous world-intelligence system.
-
-## Stack
+## Tech
 Python · PyTorch · Pandas · NumPy · scikit-learn · FastAPI · Streamlit
+
+## Research limitations
+The environment is a hand-authored synthetic simulator. The model learns that simulator's generated dynamics; it has not been validated against real industrial telemetry or a physical process. Causal discovery and counterfactual modules are exploratory and do not establish real-world causality. Held-out simulator performance is not evidence of industrial deployment readiness.
+
+## Future work
+Evaluate against appropriately licensed real sensor data, compare against persistence and classical forecasting baselines, quantify uncertainty, document interventions precisely and add reproducible experiment reports.
 
 ## Author
 **Sharau Jagtap** · [GitHub](https://github.com/sharau09)
